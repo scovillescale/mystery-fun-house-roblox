@@ -11,6 +11,9 @@ sourcemap.json
 # Wally (run `wally install` after clone)
 Packages/
 
+# Dev script logs
+logs/
+
 # OS / editor
 .DS_Store
 Thumbs.db
