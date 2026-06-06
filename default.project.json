@@ -3,6 +3,12 @@
     "tree": {
         "$className": "DataModel",
 
+        "Workspace": {
+            "World": {
+                "$path": "src/world"
+            }
+        },
+
         "ReplicatedStorage": {
             "Packages": {
                 "$path": "Packages"
