@@ -13,6 +13,7 @@ PLACE_FILE="Mystery Fun House.rbxlx"
 PLACE_PATH="${ROOT}/${PLACE_FILE}"
 ROJO_PORT="${ROJO_PORT:-34872}"
 STUDIO_BIN="/Applications/RobloxStudio.app/Contents/MacOS/RobloxStudio"
+STUDIO_LOG="${ROOT}/logs/studio.log"
 
 require_command() {
 	local name="$1"
@@ -48,9 +49,17 @@ if [[ ! -x "$STUDIO_BIN" ]]; then
 	exit 1
 fi
 
+mkdir -p "${ROOT}/logs"
+
 echo "==> Opening place in Roblox Studio..."
+echo "    Studio logs: ${STUDIO_LOG}"
 # macOS `open -a` often launches Studio without passing the file. Use Studio's CLI instead.
-"$STUDIO_BIN" -task EditFile -localPlaceFile "$PLACE_PATH" &
+{
+	echo ""
+	echo "=== Studio session $(date '+%Y-%m-%d %H:%M:%S') ==="
+	echo "Place: ${PLACE_PATH}"
+} >>"$STUDIO_LOG"
+"$STUDIO_BIN" -task EditFile -localPlaceFile "$PLACE_PATH" >>"$STUDIO_LOG" 2>&1 &
 
 echo ""
 echo "==> Starting Rojo live sync on port ${ROJO_PORT}..."

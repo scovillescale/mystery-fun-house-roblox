@@ -1,0 +1,10 @@
+{
+    "className": "Part",
+    "properties": {
+        "Anchored": true,
+        "Size": [512, 20, 512],
+        "CFrame": [0, -10, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+        "Material": "Grass",
+        "Color": [0.357, 0.604, 0.298]
+    }
+}
